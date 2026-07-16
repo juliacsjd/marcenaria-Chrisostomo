@@ -1,64 +1,60 @@
 import Image from "next/image";
 
 export default function Home() {
+  // Array com as suas 4 fotos reais da pasta public
+  const produtos = [
+    { src: "/comoda.jpeg", alt: "Cômoda de madeira" },
+    { src: "/fruteira.jpeg", alt: "Fruteira de madeira" },
+    { src: "/rack.jpeg", alt: "Rack de TV em madeira" },
+    { src: "/sofa.jpeg", alt: "Sofá sob medida" },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-stone-950 min-h-[80vh]">
+      <main className="flex flex-1 w-full max-w-6xl flex-col lg:flex-row items-center justify-between py-16 px-8 bg-white dark:bg-stone-900 rounded-lg shadow-sm gap-12 sm:items-center">
+        
+        {/* Lado Esquerdo: Texto de Boas-vindas */}
+        <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left flex-1 w-full">
+          <h1 className="max-w-md text-4xl font-bold leading-tight tracking-tight text-stone-800 dark:text-zinc-50">
+            Móveis Planejados com Acabamento Impecável
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="max-w-md text-lg leading-relaxed text-stone-600 dark:text-zinc-300">
+            Transformamos madeira em arte e realizamos o sonho do seu ambiente sob medida. 
+            Design exclusivo, durabilidade e sofisticação para a sua casa ou escritório.
           </p>
+          
+          <div className="flex flex-col gap-4 text-base font-medium sm:flex-row pt-4">
+            <a
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-amber-700 text-white transition-colors hover:bg-amber-800 px-8 md:w-auto"
+              href="https://wa.me/SEU_NUMERO_AQUI" // <-- Depois troque pelo seu número
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Solicitar Orçamento
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Lado Direito: Grade 2x2 com as 4 Fotos */}
+        <div className="flex-1 w-full grid grid-cols-2 gap-4 h-[350px] md:h-[450px]">
+          
+          {produtos.map((produto, index) => (
+            <div 
+              key={index} 
+              className="relative rounded-2xl overflow-hidden shadow-md border border-stone-100 dark:border-stone-800 hover:scale-[1.02] transition-transform duration-300"
+            >
+              <Image
+                src={produto.src}
+                alt={produto.alt}
+                fill
+                priority={index < 2} // Carrega as duas primeiras imagens mais rápido
+                className="object-cover"
+              />
+            </div>
+          ))}
+
         </div>
+
       </main>
     </div>
   );
