@@ -26,7 +26,7 @@ export default function Home() {
           <div className="flex flex-col gap-4 text-base font-medium sm:flex-row pt-4">
             <a
               className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-amber-700 text-white transition-colors hover:bg-amber-800 px-8 md:w-auto"
-              href="https://wa.me/SEU_NUMERO_AQUI" // <-- Depois troque pelo seu número
+              href="https://wa.me/11969179820" // <-- Depois troque pelo seu número
               target="_blank"
               rel="noopener noreferrer"
             >
