@@ -1,12 +1,17 @@
 import Image from "next/image";
 
+// Ajustado para apontar para a pasta public na raiz do projeto
+import comodaImg from "../../public/comoda.jpeg";
+import fruteiraImg from "../../public/fruteira.jpeg";
+import rackImg from "../../public/rack.jpeg";
+import sofaImg from "../../public/sofa.jpeg";
+
 export default function Home() {
-  // Array com as suas 4 fotos reais da pasta public
   const produtos = [
-    { src: "/comoda.jpeg", alt: "Cômoda de madeira" },
-    { src: "/fruteira.jpeg", alt: "Fruteira de madeira" },
-    { src: "/rack.jpeg", alt: "Rack de TV em madeira" },
-    { src: "/sofa.jpeg", alt: "Sofá sob medida" },
+    { src: comodaImg, alt: "Cômoda de madeira" },
+    { src: fruteiraImg, alt: "Fruteira de madeira" },
+    { src: rackImg, alt: "Rack de TV em madeira" },
+    { src: sofaImg, alt: "Sofá sob medida" },
   ];
 
   return (
@@ -26,7 +31,7 @@ export default function Home() {
           <div className="flex flex-col gap-4 text-base font-medium sm:flex-row pt-4">
             <a
               className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-amber-700 text-white transition-colors hover:bg-amber-800 px-8 md:w-auto"
-              href="https://wa.me/11969179820" // <-- Depois troque pelo seu número
+              href="https://wa.me/11969179820"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -37,7 +42,6 @@ export default function Home() {
 
         {/* Lado Direito: Grade 2x2 com as 4 Fotos */}
         <div className="flex-1 w-full grid grid-cols-2 gap-4 h-[350px] md:h-[450px]">
-          
           {produtos.map((produto, index) => (
             <div 
               key={index} 
@@ -47,12 +51,11 @@ export default function Home() {
                 src={produto.src}
                 alt={produto.alt}
                 fill
-                priority={index < 2} // Carrega as duas primeiras imagens mais rápido
+                priority={index < 2}
                 className="object-cover"
               />
             </div>
           ))}
-
         </div>
 
       </main>
